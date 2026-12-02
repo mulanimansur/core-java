@@ -1,0 +1,26 @@
+What is file handling in Java? Reading and writing files using java.io and java.nio.file.
+What is a stream? A flow of data between a program and a source or destination such as a file.
+Byte stream vs character stream? Byte streams (InputStream/OutputStream) handle binary data. Character streams (Reader/Writer) handle text.
+What is the File class? Does it read or write content? It represents a file or directory path and gives metadata. It does not read or write content.
+FileReader vs FileInputStream? FileReader reads characters. FileInputStream reads raw bytes.
+FileWriter vs FileOutputStream? FileWriter writes characters. FileOutputStream writes raw bytes.
+Why use BufferedReader / BufferedWriter? They reduce disk access by buffering data, so they are faster. BufferedReader also gives readLine().
+How do you read a file line by line? Use BufferedReader.readLine(), Scanner, or Files.readAllLines().
+How do you append to an existing file? new FileWriter("a.txt", true)
+Scanner vs BufferedReader? Scanner parses tokens and is easy to use. BufferedReader is faster for large files.
+What is try-with-resources? A Java 7+ feature that closes resources automatically.
+java
+try (BufferedReader br = new BufferedReader(new FileReader("a.txt"))) {
+    System.out.println(br.readLine());
+} catch (IOException e) {
+    e.printStackTrace();
+}
+Is IOException checked or unchecked? Checked. You must handle it or declare it with throws.
+Why close streams? To release system resources and avoid leaks. Unflushed buffered data can also be lost.
+What does flush() do? It forces buffered data to be written out immediately.
+What happens if the file doesn't exist? Writing creates it. Reading throws FileNotFoundException.
+mkdir() vs mkdirs()? mkdir() creates one directory. mkdirs() creates it along with any missing parent directories.
+What is serialization? Converting an object into a byte stream so it can be saved or sent. Deserialization rebuilds the object.
+Which interface is needed for serialization? Serializable, a marker interface with no methods. It is used with ObjectOutputStream and ObjectInputStream.
+What does transient do? Are static variables serialized? transient fields are skipped during serialization. Static variables are not serialized because they belong to the class, not the object.
+What is serialVersionUID? A version ID that checks class compatibility during deserialization. A mismatch throws InvalidClassException.
